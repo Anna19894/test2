@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Какой тип мужчины-вязальщика скрывается в твоем партнере?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 119, 255, 0.4) 0%, transparent 50%);
+            z-index: -2;
+            animation: backgroundShift 15s ease-in-out infinite;
+        }
+        
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .particle:nth-child(odd) {
+            animation-delay: -2s;
+            background: rgba(120, 119, 255, 0.3);
+        }
+        
+        .particle:nth-child(3n) {
+            animation-delay: -4s;
+            background: rgba(255, 119, 198, 0.3);
+            width: 6px;
+            height: 6px;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { 
+                background: 
+                    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 40%, rgba(120, 119, 255, 0.4) 0%, transparent 50%);
+            }
+            33% { 
+                background: 
+                    radial-gradient(circle at 60% 30%, rgba(255, 119, 198, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 30% 70%, rgba(120, 119, 255, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 60%, rgba(120, 119, 198, 0.4) 0%, transparent 50%);
+            }
+            66% { 
+                background: 
+                    radial-gradient(circle at 40% 60%, rgba(120, 119, 255, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 70% 40%, rgba(120, 119, 198, 0.4) 0%, transparent 50%),
+                    radial-gradient(circle at 20% 30%, rgba(255, 119, 198, 0.4) 0%, transparent 50%);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translateY(-100px) rotate(180deg);
+                opacity: 0.8;
+            }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, 
+                rgba(15, 15, 35, 0.9) 0%, 
+                rgba(26, 26, 46, 0.95) 50%, 
+                rgba(22, 33, 62, 0.9) 100%);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #a8a8ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+        
+        @keyframes titleGlow {
+            from { 
+                filter: drop-shadow(0 0 10px rgba(120, 119, 255, 0.5));
+            }
+            to { 
+                filter: drop-shadow(0 0 20px rgba(255, 119, 198, 0.8));
+            }
+        }
+        
+        .quiz-content {
+            padding: 50px 40px;
+            color: #ffffff;
+            min-height: 500px;
+        }
+        
+        .question {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .question.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .question h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: #ffffff;
+            text-align: center;
+            line-height: 1.3;
+        }
+        
+        .answers {
+            display: grid;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .answer {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 28px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .answer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(120, 119, 255, 0.15), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .answer:hover {
+            background: rgba(120, 119, 255, 0.15);
+            border-color: rgba(120, 119, 255, 0.5);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 15px 40px rgba(120, 119, 255, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .answer:hover::before {
+            left: 100%;
+        }
+        
+        .answer:active {
+            transform: translateY(-4px) scale(0.98);
+        }
+        
+        .answer strong {
+            color: #a8a8ff;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            height: 10px;
+            border-radius: 5px;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #7c77ff, #ff77c6, #7c77ff);
+            background-size: 200% 100%;
+            height: 100%;
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(124, 119, 255, 0.6);
+            animation: progressShimmer 2s linear infinite;
+        }
+        
+        @keyframes progressShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .result {
+            display: none;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .result.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .result-icon {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-8px); }
+        }
+        
+        .result h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #7c77ff 0%, #ff77c6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: resultTitleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes resultTitleGlow {
+            from { filter: drop-shadow(0 0 10px rgba(124, 119, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 25px rgba(255, 119, 198, 0.8)); }
+        }
+        
+        .result-description {
+            font-size: 20px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+        
+        .result-features {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .result-features h4 {
+            color: #a8a8ff;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .result-features ul {
+            list-style: none;
+        }
+        
+        .result-features li {
+            padding: 12px 0;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 400;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .result-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .result-features li::before {
+            content: '⚡';
+            margin-right: 15px;
+            filter: drop-shadow(0 0 8px rgba(120, 119, 255, 0.8));
+            animation: sparkle 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes sparkle {
+            from { filter: drop-shadow(0 0 5px rgba(120, 119, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 15px rgba(255, 119, 198, 0.8)); }
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, 
+                rgba(124, 119, 255, 0.9) 0%, 
+                rgba(255, 119, 198, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 15px;
+            box-shadow: 0 6px 20px rgba(124, 119, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(124, 119, 255, 0.5);
+            background: linear-gradient(135deg, 
+                rgba(124, 119, 255, 1) 0%, 
+                rgba(255, 119, 198, 1) 100%);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .question-counter {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 25px;
+            border-radius: 25px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 20px;
+            }
+            
+            .header {
+                padding: 40px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .quiz-content {
+                padding: 30px 20px;
+            }
+            
+            .question h3 {
+                font-size: 22px;
+            }
+            
+            .answer {
+                padding: 20px;
+            }
+            
+            .result h2 {
+                font-size: 32px;
+            }
+        }
+.result-copyright {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 25px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    display: inline-block;
+}
+    </style>
+</head>
+<body>
+    <div class="particles"></div>
+    
+    <div class="container">
+         <div class="header">
+            <h1>Тест: Какой тип мужчины-вязальщика твой партнер?</h1>
+            <p>Узнай персональный стиль вязания для своего мужчины</p>
+            <div class="copyright">28.08.2025 © Вязать здорово 🔮 Магия узора</div>
+        </div>
+        
+        <div class="quiz-content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div style="text-align: center;">
+                <div class="question-counter">
+                    Вопрос <span id="currentQuestion">1</span> из <span id="totalQuestions">8</span>
+                </div>
+            </div>
+            
+            <!-- Вопрос 1 -->
+            <div class="question active" data-question="1">
+                <h3>Какой у твоего мужчины тип личности в работе?</h3>
+                <div class="answers">
+                    <div class="answer" data-value="strategic">
+                        <strong>Стратег-лидер</strong>
+                        Любит планировать, руководить, принимать важные решения
+                    </div>
+                    <div class="answer" data-value="creative">
+                        <strong>Творческий мыслитель</strong>
+                        Генерирует идеи, ищет нестандартные решения, любит эксперименты
+                    </div>
+                    <div class="answer" data-value="technical">
+                        <strong>Технический специалист</strong>
+                        Работает с деталями, любит точность и системность
+                    </div>
+                    <div class="answer" data-value="social">
+                        <strong>Командный игрок</strong>
+                        Работает с людьми, помогает другим, создает атмосферу
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 2 -->
+            <div class="question" data-question="2">
+                <h3>Как он обычно проводит свободное время?</h3>
+                <div class="answers">
+                    <div class="answer" data-value="strategic">
+                        <strong>Читает, изучает новое</strong>
+                        Книги по бизнесу, документальные фильмы, онлайн-курсы
+                    </div>
+                    <div class="answer" data-value="creative">
+                        <strong>Творческие хобби</strong>
+                        Рисование, музыка, фотография, писательство
+                    </div>
+                    <div class="answer" data-value="technical">
+                        <strong>Мастерит руками</strong>
+                        Ремонт, конструирование, работа с инструментами
+                    </div>
+                    <div class="answer" data-value="social">
+                        <strong>Общается с друзьями</strong>
+                        Встречи, совместные мероприятия, помощь близким
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 3 -->
+            <div class="question" data-question="3">
+                <h3>Как он обычно справляется со стрессом?</h3>
+                <div class="answers">
+                    <div class="answer" data-value="strategic">
+                        <strong>Медитация и планирование</strong>
+                        Анализирует ситуацию, составляет планы действий
+                    </div>
+                    <div class="answer" data-value="creative">
+                        <strong>Творческий выплеск</strong>
+                        Рисует, играет на инструментах, придумывает что-то новое
+                    </div>
+                    <div class="answer" data-value="technical">
+                        <strong>Физическая активность</strong>
+                        Спорт, прогулки, работа с инструментами
+                    </div>
+                    <div class="answer" data-value="social">
+                        <strong>Общение и поддержка</strong>
+                        Делится переживаниями, ищет совета у близких
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 4 -->
+            <div class="question" data-question="4">
+                <h3>Какие подарки он предпочитает дарить?</h3>
+                <div class="answers">
+                    <div class="answer" data-value="strategic">
+                        <strong>Практичные и дорогие</strong>
+                        Качественные вещи, которые прослужат долго
+                    </div>
+                    <div class="answer" data-value="creative">
+                        <strong>Оригинальные и необычные</strong>
+                        Handmade, авторские работы, креативные сюрпризы
+                    </div>
+                    <div class="answer" data-value="technical">
+                        <strong>Функциональные гаджеты</strong>
+                        Полезные устройства и инструменты
+                    </div>
+                    <div class="answer" data-value="social">
+                        <strong>Эмоциональные</strong>
+                        То, что создает воспоминания и укрепляет отношения
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 5 -->
+            <div class="question" data-question="5">
+                <h3>Его отношение к новым технологиям?</h3>
+                <div class="answers">
+                    <div class="answer" data-value="strategic">
+                        <strong>Изучает и внедряет</strong>
+                        Анализирует пользу, выбирает лучшее для целей
+                    </div>
+                    <div class="answer" data-value="creative">
+                        <strong>Экспериментирует</strong>
+                        Пробует все новое, ищет творческие возможности
+                    </div>
+                    <div class="answer" data-value="technical">
+                        <strong>Глубоко разбирается</strong>
+                        Изучает принципы работы, настраивает под себя
+                    </div>
+                    <div class="answer" data-value="social">
+                        <strong>Осторожно принимает</strong>
+                        Ждет отзывы, предпочитает проверенное временем
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 6 -->
+            <div class="question" data-question="6">
+                <h3>Что его больше всего мотивирует?</h3>
+                <div class="answers">
+                    <div class="answer" data-value="strategic">
+                        <strong>Достижение целей</strong>
+                        Успех, признание, реализация амбиций
+                    </div>
+                    <div class="answer" data-value="creative">
+                        <strong>Самовыражение</strong>
+                        Возможность проявить индивидуальность и талант
+                    </div>
+                    <div class="answer" data-value="technical">
+                        <strong>Совершенствование навыков</strong>
+                        Мастерство, точность, профессиональный рост
+                    </div>
+                    <div class="answer" data-value="social">
+                        <strong>Помощь другим</strong>
+                        Польза для семьи, команды, общества
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 7 -->
+            <div class="question" data-question="7">
+                <h3>Как он относится к шопингу одежды?</h3>
+                <div class="answers">
+                    <div class="answer" data-value="strategic">
+                        <strong>Качество превыше всего</strong>
+                        Выбирает дорогие, стильные, статусные вещи
+                    </div>
+                    <div class="answer" data-value="creative">
+                        <strong>Ищет уникальность</strong>
+                        Необычный дизайн, авторские работы, винтаж
+                    </div>
+                    <div class="answer" data-value="technical">
+                        <strong>Функциональность важнее</strong>
+                        Удобство, практичность, долговечность
+                    </div>
+                    <div class="answer" data-value="social">
+                        <strong>Простота и комфорт</strong>
+                        Удобная повседневная одежда без излишеств
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вопрос 8 -->
+            <div class="question" data-question="8">
+                <h3>Сколько времени он готов уделять хобби?</h3>
+                <div class="answers">
+                    <div class="answer" data-value="strategic">
+                        <strong>30-60 минут</strong>
+                        Эффективно, по расписанию, как часть режима дня
+                    </div>
+                    <div class="answer" data-value="creative">
+                        <strong>Несколько часов</strong>
+                        Может увлечься и забыть о времени
+                    </div>
+                    <div class="answer" data-value="technical">
+                        <strong>Регулярно по плану</strong>
+                        Системно, методично, с четким графиком
+                    </div>
+                    <div class="answer" data-value="social">
+                        <strong>В свободное время</strong>
+                        Когда позволяют семейные дела и работа
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Результаты -->
+            <div class="result" id="strategic-result">
+                <div class="result-icon">⭐</div>
+                <h2>CEO-ВЯЗАЛЬЩИК</h2>
+                <p class="result-description">
+                    Твой мужчина - прирожденный лидер! Ему подойдет элитное вязание сложных, статусных вещей. 
+                    Он будет относиться к вязанию как к стратегическому проекту - с планированием, анализом и четкими целями.
+                </p>
+                
+                <div class="result-features">
+                    <h4>🎯 Идеальные проекты:</h4>
+                    <ul>
+                        <li>Кашемировые свитеры сложных фасонов</li>
+                        <li>Костюмы и пиджаки ручной работы</li>
+                        <li>Эксклюзивные аксессуары для бизнеса</li>
+                        <li>Техники интарсии и жаккарда</li>
+                    </ul>
+                </div>
+                
+                <div class="result-features">
+                    <h4>⚡ Рекомендации:</h4>
+                    <ul>
+                        <li>Начать с премиальной пряжи</li>
+                        <li>Использовать профессиональные инструменты</li>
+                        <li>Вести дневник проектов и прогресса</li>
+                        <li>Изучение сложных техник и схем</li>
+                    </ul>
+                </div>
+                
+                <div class="result-copyright">28.08.2025 © Вязать здорово 🔮 Магия узора</div>
+            </div>
+            
+            <div class="result" id="creative-result">
+                <div class="result-icon">🎨</div>
+                <h2>ХУДОЖНИК СПИЦ</h2>
+                <p class="result-description">
+                    Твой партнер - творческая душа! Он превратит вязание в искусство, создавая уникальные, авторские работы. 
+                    Ему нужна полная свобода для экспериментов с цветами, фактурами и необычными техниками.
+                </p>
+                
+                <div class="result-features">
+                    <h4>🌈 Идеальные проекты:</h4>
+                    <ul>
+                        <li>Арт-объекты и декор для дома</li>
+                        <li>Экспериментальные техники и материалы</li>
+                        <li>Яркие, необычные цветовые сочетания</li>
+                        <li>Собственные авторские узоры</li>
+                    </ul>
+                </div>
+                
+                <div class="result-features">
+                    <h4>✨ Рекомендации:</h4>
+                    <ul>
+                        <li>Разнообразная палитра пряжи разных фактур</li>
+                        <li>Свобода в выборе проектов</li>
+                        <li>Изучение этнических и исторических техник</li>
+                        <li>Изучение сложных техник и схем</li>
+                    </ul>
+                </div>
+                
+                <div class="result-copyright">28.08.2025 © Вязать здорово 🔮 Магия узора</div>
+            </div>
+            
+            <div class="result" id="technical-result">
+                <div class="result-icon">⚙️</div>
+                <h2>ИНЖЕНЕР-МАСТЕР</h2>
+                <p class="result-description">
+                    Твой мужчина подходит к вязанию как настоящий профессионал! Он будет изучать каждую технику до мельчайших деталей, 
+                    создавать идеально выполненные, практичные вещи с безупречной посадкой.
+                </p>
+                
+                <div class="result-features">
+                    <h4>🔧 Идеальные проекты:</h4>
+                    <ul>
+                        <li>Технически сложные свитеры с посадкой</li>
+                        <li>Точные расчеты и градации размеров</li>
+                        <li>Функциональная одежда (спортивная, рабочая)</li>
+                        <li>Изучение сложных техник и схем</li>
+                    </ul>
+                </div>
+                
+                <div class="result-copyright">28.08.2025 © Вязать здорово 🔮 Магия узора</div>
+            </div>
+                
+                <div class="result-features">
+                    <h4>📏 Рекомендации:</h4>
+                    <ul>
+                        <li>Подробные схемы и технические описания</li>
+                        <li>Точные инструменты для измерений</li>
+                        <li>Систематическое изучение техник</li>
+                        <li>Изучение сложных техник и схем</li>
+                    </ul>
+                </div>
+                
+                <div class="result-copyright">28.08.2025 © Вязать здорово 🔮 Магия узора</div>
+            </div>
+            
+            <div class="result" id="social-result">
+                <div class="result-icon">❤️</div>
+                <h2>СЕМЕЙНЫЙ МАСТЕР</h2>
+                <p class="result-description">
+                    Твой партнер найдет в вязании способ проявить заботу о близких! Он будет создавать теплые, 
+                    уютные вещи для всей семьи, превратив это хобби в семейную традицию.
+                </p>
+                
+                <div class="result-features">
+                    <h4>👨‍👩‍👧‍👦 Идеальные проекты:</h4>
+                    <ul>
+                        <li>Комплекты для всей семьи</li>
+                        <li>Детские игрушки и одежда</li>
+                        <li>Уютные домашние аксессуары</li>
+                        <li>Подарки для друзей и родственников</li>
+                    </ul>
+                </div>
+                
+                <div class="result-features">
+                    <h4>🏠 Рекомендации:</h4>
+                    <ul>
+                        <li>Мягкая, приятная к телу пряжа</li>
+                        <li>Простые, но красивые узоры</li>
+                        <li>Совместные занятия с семьей</li>
+                        <li>Изучение сложных техник и схем</li>
+                    </ul>
+                </div>
+                
+                <div class="result-copyright">28.08.2025 © Вязать здорово 🔮 Магия узора</div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn" onclick="restartQuiz()">🔄 Пройти тест заново</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestionIndex = 0;
+        let answers = {
+            strategic: 0,
+            creative: 0,
+            technical: 0,
+            social: 0
+        };
+        
+        const totalQuestions = 8;
+        
+        document.getElementById('totalQuestions').textContent = totalQuestions;
+        
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random position
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Random animation duration
+                particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        function updateProgress() {
+            const progress = (currentQuestionIndex / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+        }
+        
+        function showQuestion(index) {
+            const questions = document.querySelectorAll('.question');
+            
+            // Hide current question
+            questions.forEach(q => {
+                q.classList.remove('active');
+                setTimeout(() => {
+                    q.style.display = 'none';
+                }, 300);
+            });
+            
+            if (index < questions.length) {
+                // Show new question with animation
+                setTimeout(() => {
+                    questions[index].style.display = 'block';
+                    setTimeout(() => {
+                        questions[index].classList.add('active');
+                    }, 50);
+                }, 300);
+                
+                updateProgress();
+            } else {
+                setTimeout(() => {
+                    showResult();
+                }, 300);
+            }
+        }
+        
+        function showResult() {
+            // Hide all questions and progress elements
+            document.querySelectorAll('.question').forEach(q => {
+                q.style.display = 'none';
+                q.classList.remove('active');
+            });
+            document.querySelector('.progress-bar').style.display = 'none';
+            document.querySelector('.question-counter').style.display = 'none';
+            
+            // Determine winner
+            let maxScore = 0;
+            let resultType = 'strategic';
+            
+            Object.keys(answers).forEach(type => {
+                if (answers[type] > maxScore) {
+                    maxScore = answers[type];
+                    resultType = type;
+                }
+            });
+            
+            // Show result with animation
+            setTimeout(() => {
+                document.getElementById(resultType + '-result').classList.add('active');
+            }, 500);
+            
+            // Update progress to 100%
+            document.getElementById('progressFill').style.width = '100%';
+        }
+        
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            answers = {
+                strategic: 0,
+                creative: 0,
+                technical: 0,
+                social: 0
+            };
+            
+            // Hide results
+            document.querySelectorAll('.result').forEach(r => {
+                r.classList.remove('active');
+            });
+            
+            // Show quiz elements
+            document.querySelector('.progress-bar').style.display = 'block';
+            document.querySelector('.question-counter').style.display = 'block';
+            
+            // Reset and show first question
+            document.querySelectorAll('.question').forEach((q, index) => {
+                q.style.display = index === 0 ? 'block' : 'none';
+                q.classList.remove('active');
+            });
+            
+            setTimeout(() => {
+                document.querySelector('.question[data-question="1"]').classList.add('active');
+                updateProgress();
+            }, 100);
+        }
+        
+        // Handle answer clicks
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.answer')) {
+                const answer = e.target.closest('.answer');
+                const value = answer.dataset.value;
+                
+                // Increment counter for selected type
+                answers[value]++;
+                
+                // Add visual feedback
+                answer.style.transform = 'scale(0.95)';
+                answer.style.background = 'rgba(120, 119, 255, 0.3)';
+                answer.style.borderColor = 'rgba(120, 119, 255, 0.7)';
+                
+                setTimeout(() => {
+                    answer.style.transform = '';
+                    answer.style.background = '';
+                    answer.style.borderColor = '';
+                }, 200);
+                
+                // Move to next question
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    showQuestion(currentQuestionIndex);
+                }, 600);
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
